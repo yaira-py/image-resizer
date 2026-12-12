@@ -1,0 +1,24 @@
+from PIL import Image
+
+def main(size1,size2):
+    image=Image.open('puppy.png')
+    print(f'Current size: {image.size}')
+
+    resized_img= image.resize((size1,size2))
+
+    resized_img.convert('RGB').save('puppy.jpg')
+
+while True:
+    size1=input('enter width: ')
+    size2=input('enter height: ')
+
+
+    if not size1 or not size2 :
+       print('pls enter something')
+
+    elif not size1.isdigit() or not size2.isdigit():
+       print('Invalid value pls enter a numeric value')
+
+    else:
+      main(int(size1),int(size2))
+      break
